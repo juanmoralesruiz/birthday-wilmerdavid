@@ -931,3 +931,29 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   75%  { transform: translate(-3px, calc(-1 * var(--dove-bob))) rotate(calc(-1 * var(--dove-tilt))); }
   100% { transform: translate(0,0) rotate(0deg); }
 }
+
+
+
+/* === Reveal tras cerrar la pantalla inicial (sin cambiar HTML/JS) === */
+/* Estado inicial: ocultos mientras #app NO tenga .show */
+#app:not(.show) .img-principal,
+#app:not(.show) .verse,
+#app:not(.show) .img-date{
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Al mostrar #app (tu JS ya añade .show), animan en cascada */
+#app.show .img-principal,
+#app.show .verse,
+#app.show .img-date{
+  will-change: opacity, transform;
+  transition: opacity .6s ease, transform .6s ease;
+  opacity: 1;
+  transform: none;
+}
+
+/* Delays para la secuencia: foto → verso → fecha */
+#app.show .img-principal{ transition-delay: .20s; }
+#app.show .verse        { transition-delay: .44s; }
+#app.show .img-date     { transition-delay: .58s; }
