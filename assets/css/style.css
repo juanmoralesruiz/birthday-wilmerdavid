@@ -528,107 +528,184 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 
 
 /* ===========================
-   COVER / PANTALLA INICIAL
+   COVER TEMA ARCA DE NOÉ
    =========================== */
-.cover {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-image: url('../img/background-movil.png');
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  display: grid;
-  place-items: center;
+.cover-noe {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  overflow: hidden;
+  /* degradé de cielo */
+  background-image: url(../img/background-desktop.png);
 }
 
-/* Contenido centrado */
-.cover-content {
+/* Cielo y arcoíris */
+.noe-sky { position: absolute; inset: 0; pointer-events: none; }
+.noe-rainbow {
+  position: absolute; left: 50%; top: -10%;
+  width: 120vmin; height: 120vmin; transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(6px) saturate(.9);
+  opacity: .35;
+}
+
+/* Nubes */
+.noe-cloud {
+  position: absolute; width: 32vmin; height: 12vmin; border-radius: 999px;
+  background: #ffffffa6; filter: blur(2px);
+  box-shadow:
+    12vmin 2vmin 0 -2vmin #ffffffb3,
+    5vmin -1vmin 0 -1.5vmin #ffffffb3;
+  animation: cloudFloat 22s ease-in-out infinite;
+}
+.noe-cloud.c1 { left: 8%;  top: 12%; animation-delay: 0s; }
+.noe-cloud.c2 { right: 10%; top: 18%; animation-delay: 3s; }
+.noe-cloud.c3 { left: 18%; top: 26%; animation-delay: 6s; }
+@keyframes cloudFloat {
+  0%,100% { transform: translateX(0) }
+  50% { transform: translateX(18px) }
+}
+
+/* Contenedor central */
+.cover-content { position: relative; width: min(560px, 90vw); display: grid; place-items: center; }
+
+.cover-card {
   position: relative;
-  width: min(560px, 88vw);
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
+  display: grid; gap: .6rem; place-items: center; text-align: center;
+  padding: 1.4rem 1.2rem;
+  border-radius: 22px;
+  background: #ffffffd9;
+  box-shadow: 0 18px 60px rgba(0,0,0,.18);
+  backdrop-filter: blur(3px);
 }
 
-/* Anillo suave decorativo */
-.cover-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  box-shadow: 0 0 0 10px rgba(255,255,255,.25) inset,
-              0 10px 40px rgba(0,0,0,.15);
-  filter: blur(.2px);
-}
+/* Arca en mini */
+.cover-ark { width: min(220px, 58%); filter: drop-shadow(0 8px 18px rgba(0,0,0,.18)); }
+.cover-ark img { width: 100%; height: auto; display: block; }
 
-/* Centro */
-.cover-center {
-  position: relative;
-  display: grid;
-  gap: 14px;
-  place-items: center;
-  text-align: center;
-  padding: 22px 18px;
-  backdrop-filter: blur(2px);
-}
-
+/* Tipos */
 .cover-title {
   font-family: "Concert One", sans-serif;
-  font-size: clamp(1.5rem, 1.2rem + 2.2vw, 2.4rem);
-  color: #ffffff;
-  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  font-size: clamp(1.6rem, 1.2rem + 2.6vw, 2.6rem);
+  color: #656974;
 }
 
+/* Botón */
 .cover-btn {
   font-family: "Concert One", sans-serif;
-  border: none;
-  cursor: pointer;
-  padding: .9rem 1.4rem;
-  border-radius: 16px;
-  background: linear-gradient(180deg, var(--color-btn), var(--color-word));
-  color: #fff;
-  font-size: clamp(1.1rem, 1rem + .6vw, 1.35rem);
-  box-shadow: 0 10px 28px rgba(75,125,255,.45);
+  cursor: pointer; border: none; border-radius: 16px;
+  padding: .9rem 1.4rem; font-size: clamp(1.05rem, .95rem + .6vw, 1.25rem);
+  color: #fff; background: linear-gradient(180deg, var(--color-btn), var(--color-word));
+  box-shadow: 0 12px 28px #bebebe;
   transition: transform .12s ease, box-shadow .3s ease;
-  margin: auto;
+  margin-left: 0;
 }
-.cover-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(75,125,255,.55); }
+.cover-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px #c2c2c2; }
 .cover-btn:active { transform: translateY(0) scale(.98); }
 
-/* Estado al cerrar (fade out) */
-.cover.hide {
-  animation: coverOut .55s ease forwards;
+/* Palomitas decorativas */
+.noe-dove { position: absolute; width: clamp(52px, 10vw, 84px); opacity: .9; }
+.noe-dove.d1 { left: -6%; top: -8%; animation: doveFloat 6.2s ease-in-out infinite; }
+.noe-dove.d2 { right: -6%; top: -10%; animation: doveFloat 5.8s ease-in-out infinite .3s; }
+@keyframes doveFloat { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-8px)} }
+
+/* Olas al pie (se adaptan como tu diseño) */
+.noe-waves { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.noe-waves img { width: 100%; display: none; }
+.noe-waves .w1 { display: block; animation: waveShift 9s ease-in-out infinite; }
+@keyframes waveShift { 0%,100%{ transform: translateX(0) } 50%{ transform: translateX(-10px) } }
+
+@media (min-width:540px){
+  .noe-waves .w1 { display:none }
+  .noe-waves .w2 { display:block; animation: waveShift 10s ease-in-out infinite; }
 }
-@keyframes coverOut {
-  0%   { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.02); visibility: hidden; }
+@media (min-width:1024px){
+  .noe-waves .w2 { display:none }
+  .noe-waves .w3 { display:block; animation: waveShift 11s ease-in-out infinite; }
 }
 
-/* App oculto hasta abrir */
-#app {
-  opacity: 0;
-  visibility: hidden;
-}
-#app.show {
-  animation: appIn .6s ease forwards;
-}
-@keyframes appIn {
-  to { opacity: 1; visibility: visible; }
-}
+/* Estados abrir/cerrar */
+#app { opacity: 0; visibility: hidden; }
+#app.show { animation: appIn .6s ease forwards; }
+@keyframes appIn { to { opacity: 1; visibility: visible; } }
 
-/* Bloqueo de scroll mientras el cover está activo (reusa tu clase) */
-body.block-scroll { overflow: hidden; }
+.cover.hide { animation: coverOut .6s ease forwards; }
+@keyframes coverOut { to { opacity: 0; transform: scale(1.02); visibility: hidden; } }
 
-/* Soporte responsive del fondo del cover igual que el body */
-@media screen and (min-width:540px) {
-  .cover { background-image: url("../img/background-tablet.png"); }
-}
-@media screen and (min-width:1024px) {
-  .cover { background-image: url("../img/background-desktop.png"); }
-}
-
-/* Respeto a usuarios con “reducir movimiento” */
-@media (prefers-reduced-motion: reduce) {
+/* Accesibilidad: si el usuario prefiere menos movimiento, mostramos sin animar */
+/* @media (prefers-reduced-motion: reduce) {
+  .noe-cloud, .noe-dove, .noe-waves img { animation: none !important; }
   .cover.hide, #app.show { animation: none !important; }
   #app { opacity: 1 !important; visibility: visible !important; }
+} */
+
+/* ===== Olas con OVERSCAN (sin huecos) ===== */
+.noe-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  height: clamp(5.625rem, 4.892rem + 3.448vw, 8.125rem);
 }
+
+/* Define cuánto “sobra” a la derecha */
+.noe-waves { --overscan: 18vw; } /* móvil */
+@media (min-width:540px){ .noe-waves{ --overscan: 14vw; } } /* tablet */
+@media (min-width:1024px){ .noe-waves{ --overscan: 10vw; } } /* desktop */
+
+/* Las imágenes son un poco más anchas que el contenedor */
+.noe-waves img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + var(--overscan));
+  height: auto;
+  transform: translateX(0);
+  will-change: transform;
+}
+
+/* Animación: solo se mueve hasta el sobrante */
+.noe-waves .w1 {
+  display: block;
+  animation: waveOverscan 12s linear infinite;
+}
+.noe-waves .w2, .noe-waves .w3 { display: none; }
+
+@media (min-width:540px){
+  .noe-waves .w1 { display: none; }
+  .noe-waves .w2 { display: block; animation: waveOverscan 14s linear infinite; }
+}
+@media (min-width:1024px){
+  .noe-waves .w2 { display: none; }
+  .noe-waves .w3 { display: block; animation: waveOverscan 16s linear infinite; }
+}
+
+/* Movimiento horizontal */
+@keyframes waveOverscan {
+  to { transform: translateX(calc(-1 * var(--overscan))); }
+}
+
+/* Pequeño vaivén vertical opcional */
+@media (prefers-reduced-motion: no-preference){
+  .noe-waves img {
+    animation-name: waveOverscan, waveBob;
+    animation-timing-function: linear, ease-in-out;
+    animation-duration: 12s, 6s;
+    animation-iteration-count: infinite, infinite;
+  }
+
+  @keyframes waveBob {
+    0%, 100% { transform: translateX(var(--tx, 0)) translateY(0); }
+    50% { transform: translateX(var(--tx, 0)) translateY(-3px); }
+  }
+
+  .noe-waves img { --tx: 0; }
+}
+
+
+
+
+
+
+

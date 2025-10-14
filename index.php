@@ -44,16 +44,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
 </head>
 <body>
 
-  <!-- COVER / PANTALLA INICIAL -->
-  <div id="cover" class="cover">
-    <div class="cover-content">
-      <div class="cover-ring"></div>
-      <div class="cover-center">
-        <h1 class="cover-title">¡Estás invitado!</h1>
-        <button id="enterBtn" class="cover-btn">Toca para abrir</button>
+  <!-- COVER / PANTALLA INICIAL (versión Arca de Noé) -->
+<div id="cover" class="cover cover-noe" aria-label="Pantalla inicial: Arca de Noé">
+  <!-- Cielo / arcoíris -->
+  <div class="noe-sky">
+    <div class="noe-rainbow" aria-hidden="true"></div>
+    <div class="noe-cloud c1"></div>
+    <div class="noe-cloud c2"></div>
+    <div class="noe-cloud c3"></div>
+  </div>
+
+  <!-- Centro -->
+  <div class="cover-content">
+
+    <!-- Card central -->
+    <div class="cover-card">
+      <div class="cover-ark">
+        <img src="assets/img/arca-noe2.png" alt="Arca de Noé" />
       </div>
+      <h1 class="cover-title">¡Estás invitado!</h1>
+      <button id="enterBtn" class="cover-btn">Toca para abrir</button>
     </div>
   </div>
+
+  <!-- Olas al pie -->
+  <div class="noe-waves">
+    <img class="w1" src="assets/img/olas-movil.png" alt="" />
+    <img class="w2" src="assets/img/olas-tablet.png" alt="" />
+    <img class="w3" src="assets/img/olas-desktop.png" alt="" />
+  </div>
+</div>
 
   <div id="app">
     <!-- Cintas de colores -->
