@@ -524,3 +524,111 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
     right: 14vw;
   }
 }
+
+
+
+/* ===========================
+   COVER / PANTALLA INICIAL
+   =========================== */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-image: url('../img/background-movil.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  display: grid;
+  place-items: center;
+}
+
+/* Contenido centrado */
+.cover-content {
+  position: relative;
+  width: min(560px, 88vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Anillo suave decorativo */
+.cover-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 10px rgba(255,255,255,.25) inset,
+              0 10px 40px rgba(0,0,0,.15);
+  filter: blur(.2px);
+}
+
+/* Centro */
+.cover-center {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  place-items: center;
+  text-align: center;
+  padding: 22px 18px;
+  backdrop-filter: blur(2px);
+}
+
+.cover-title {
+  font-family: "Concert One", sans-serif;
+  font-size: clamp(1.5rem, 1.2rem + 2.2vw, 2.4rem);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.cover-btn {
+  font-family: "Concert One", sans-serif;
+  border: none;
+  cursor: pointer;
+  padding: .9rem 1.4rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--color-btn), var(--color-word));
+  color: #fff;
+  font-size: clamp(1.1rem, 1rem + .6vw, 1.35rem);
+  box-shadow: 0 10px 28px rgba(75,125,255,.45);
+  transition: transform .12s ease, box-shadow .3s ease;
+  margin: auto;
+}
+.cover-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(75,125,255,.55); }
+.cover-btn:active { transform: translateY(0) scale(.98); }
+
+/* Estado al cerrar (fade out) */
+.cover.hide {
+  animation: coverOut .55s ease forwards;
+}
+@keyframes coverOut {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.02); visibility: hidden; }
+}
+
+/* App oculto hasta abrir */
+#app {
+  opacity: 0;
+  visibility: hidden;
+}
+#app.show {
+  animation: appIn .6s ease forwards;
+}
+@keyframes appIn {
+  to { opacity: 1; visibility: visible; }
+}
+
+/* Bloqueo de scroll mientras el cover está activo (reusa tu clase) */
+body.block-scroll { overflow: hidden; }
+
+/* Soporte responsive del fondo del cover igual que el body */
+@media screen and (min-width:540px) {
+  .cover { background-image: url("../img/background-tablet.png"); }
+}
+@media screen and (min-width:1024px) {
+  .cover { background-image: url("../img/background-desktop.png"); }
+}
+
+/* Respeto a usuarios con “reducir movimiento” */
+@media (prefers-reduced-motion: reduce) {
+  .cover.hide, #app.show { animation: none !important; }
+  #app { opacity: 1 !important; visibility: visible !important; }
+}

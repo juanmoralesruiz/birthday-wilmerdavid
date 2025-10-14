@@ -44,7 +44,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
 </head>
 <body>
 
-  <!-- Cintas de colores -->
+  <!-- COVER / PANTALLA INICIAL -->
+  <div id="cover" class="cover">
+    <div class="cover-content">
+      <div class="cover-ring"></div>
+      <div class="cover-center">
+        <h1 class="cover-title">¡Estás invitado!</h1>
+        <button id="enterBtn" class="cover-btn">Toca para abrir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Cintas de colores -->
   <div class="img-cintas">
     <img src="assets/img/cintas.png" alt="">
   </div>
@@ -145,6 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
       <a href="https://www.instagram.com/mr.studio.dev/" target="_blank"><span class="mdi--instagram"></span></a>
     </div>
   </footer>
+  </div>
 
   <script src="assets/js/main.js?v=2"></script>
 

@@ -28,3 +28,52 @@ closeAsis.addEventListener("click", () => {
     asis.style.display = 'none';
     body.classList.remove("block-scroll");
 });
+
+
+
+/* ===== COVER: abrir invitación al clic ===== */
+(function(){
+  const cover = document.getElementById('cover');
+  const app   = document.getElementById('app');
+  const btn   = document.getElementById('enterBtn');
+
+  // Bloquea scroll mientras está el cover
+  document.body.classList.add('block-scroll');
+
+  function openApp(){
+    // Fade out del cover
+    cover.classList.add('hide');
+
+    // Cuando termina la animación, ocultamos cover y mostramos app
+    const finish = () => {
+      cover.style.display = 'none';
+      app.classList.add('show');
+      document.body.classList.remove('block-scroll');
+      cover.removeEventListener('animationend', finish);
+    };
+
+    // Si hay animación, esperamos; si no, mostramos de una
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      cover.addEventListener('animationend', finish);
+    } else {
+      finish();
+    }
+  }
+
+  // Click en botón o en el centro
+  btn?.addEventListener('click', openApp);
+  cover.addEventListener('click', (e)=>{
+    // Solo si clic en el área central (evita cierres accidentales al borde)
+    const box = e.currentTarget.querySelector('.cover-content')?.getBoundingClientRect();
+    if (!box) return;
+    const x = e.clientX, y = e.clientY;
+    if (x > box.left && x < box.right && y > box.top && y < box.bottom) {
+      openApp();
+    }
+  });
+
+  // Tecla Enter/Espacio también abre
+  window.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' || e.code === 'Space') openApp();
+  });
+})();
