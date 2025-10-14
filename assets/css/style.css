@@ -151,18 +151,29 @@ button:hover {
 }
 
 .map {
-    background-image: url("../img/background-movil.png");
-    background-size: cover;
-    background-position: center;
-    width: 100vw;
-    height: 100dvh;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0;
-    z-index: 10;
+  background-image: url("../img/background-movil.png");
+  background-size: cover;
+  background-position: center;
+  width: 100vw;
+  height: 100dvh;
+  display: none;                 /* <- como lo tenías */
+  flex-direction: column;        /* <- como lo tenías */
+  align-items: center;           /* <- como lo tenías */
+  justify-content: center;       /* <- como lo tenías */
+  position: fixed;
+  top: 0;
+  z-index: 10;
+
+  /* solo efecto fade */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.map.show {
+  /* cuando abre, mantenemos tu layout (flex) */
+  display: flex;
+  opacity: 1;
+  visibility: visible;
 }
 
 .icon-close {
@@ -204,16 +215,27 @@ iframe {
 
 
 .asis {
-    background-image: url("../img/background-movil.png");
-    width: 100vw;
-    height: 100dvh;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0;
-    z-index: 10;
+  background-image: url("../img/background-movil.png");
+  width: 100vw;
+  height: 100dvh;
+  display: none;                 /* <- como lo tenías */
+  flex-direction: column;        /* <- como lo tenías */
+  align-items: center;           /* <- como lo tenías */
+  justify-content: center;       /* <- como lo tenías */
+  position: fixed;
+  top: 0;
+  z-index: 10;
+
+  /* solo efecto fade */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.asis.show {
+  /* cuando abre, mantenemos tu layout (flex) */
+  display: flex;
+  opacity: 1;
+  visibility: visible;
 }
 
 .asis-btn {
@@ -222,13 +244,18 @@ iframe {
     margin-top: clamp(1.5rem, 0.57rem + 2.254vh, 2.5rem);
 }
 
-.asis form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 30px auto;
+.asis form { width: 100%; display: flex; flex-direction: column; align-items: center; margin: 30px auto; }
+
+/* .asis form {
+  transform: translateY(14px);
+  opacity: 0;
+  transition: transform .35s ease, opacity .35s ease;
 }
+
+.asis.show form {
+  transform: none;
+  opacity: 1;
+} */
 
 .asis form input {
     width: 74%;

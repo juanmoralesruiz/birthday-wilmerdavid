@@ -1,18 +1,30 @@
 const body = document.querySelector("body");
 
+
+function openPanel(el){
+  el.classList.add('show');
+  el.setAttribute('aria-hidden','false');
+  body.classList.add("block-scroll");
+}
+function closePanel(el){
+  el.classList.remove('show');
+  el.setAttribute('aria-hidden','true');
+  body.classList.remove("block-scroll");
+}
+
+
 // Popup ventana emergente mapa
 const map = document.getElementById("map");
 const openMap = document.getElementById("open-map");
 const closeMap = document.getElementById("close-map");
 
-openMap.addEventListener("click", () => {
-    map.style.display = 'flex';
-    body.classList.add("block-scroll");
-});
-closeMap.addEventListener("click", () => {
-    map.style.display = 'none';
-    body.classList.remove("block-scroll");
-});
+openMap.addEventListener("click", () => openPanel(map));
+closeMap.addEventListener("click", () => closePanel(map));
+
+/* Cerrar con fondo y ESC */
+map.addEventListener('click', (e)=> { if(e.target.id === 'map') closePanel(map); });
+window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && map.classList.contains('show')) closePanel(map); });
+
 
 
 // Popup ventana emergente asistencia
@@ -20,14 +32,13 @@ const asis = document.getElementById("asis");
 const openAsis = document.getElementById("open-asis");
 const closeAsis = document.getElementById("close-asis");
 
-openAsis.addEventListener("click", () => {
-    asis.style.display = 'flex';
-    body.classList.add("block-scroll");
-});
-closeAsis.addEventListener("click", () => {
-    asis.style.display = 'none';
-    body.classList.remove("block-scroll");
-});
+openAsis.addEventListener("click", () => openPanel(asis));
+closeAsis.addEventListener("click", () => closePanel(asis));
+
+/* Cerrar con fondo y ESC */
+asis.addEventListener('click', (e)=> { if(e.target.id === 'asis') closePanel(asis); });
+window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && asis.classList.contains('show')) closePanel(asis); });
+
 
 
 
