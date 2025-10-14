@@ -731,6 +731,27 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 }
 
 
+/* === Confetti ultra-ligero === */
+.confetti-container{
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 99999; /* por encima de los modales */
+}
+.confetti{
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  opacity: .95;
+  background: #FFD670; /* color base; los demás se setean por JS */
+  transform: rotate(15deg);
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall{
+  to { transform: translateY(110vh) rotate(360deg); opacity: 1; }
+}
 
 
 

@@ -88,3 +88,72 @@ window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && asis.classLi
     if (e.key === 'Enter' || e.code === 'Space') openApp();
   });
 })();
+
+
+
+
+/* === Confetti desde arriba (ya lo tienes definido) === */
+function fireConfetti(duration=1200, count=70){
+  const cont = document.createElement('div');
+  cont.className = 'confetti-container';
+  document.body.appendChild(cont);
+
+  const colors = ['#FFD670', '#DDB762', '#2F91D9', '#D1EBFA', '#F7C948', '#EF6B6B'];
+  const w = window.innerWidth;
+
+  for (let i = 0; i < count; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti';
+    piece.style.left = (Math.random() * w) + 'px';
+    piece.style.background = colors[i % colors.length];
+    piece.style.width  = (8 + Math.random()*6) + 'px';
+    piece.style.height = (10 + Math.random()*8) + 'px';
+    const dur = 800 + Math.random()*1200;
+    const delay = Math.random()*200;
+    piece.style.animationDuration = dur + 'ms';
+    piece.style.animationDelay = delay + 'ms';
+    cont.appendChild(piece);
+  }
+
+  setTimeout(()=> cont.remove(), duration + 1500);
+}
+
+/* === Envío del formulario SIN bucle === */
+const asisForm = document.querySelector('#asis form');
+if (asisForm){
+  let fired = false; // evita re-entradas
+
+  asisForm.addEventListener('submit', (e)=>{
+    // Si ya disparamos, dejamos que el submit nativo continúe.
+    if (fired) return;
+
+    // Valida primero (deja que el browser muestre mensajes si falta algo)
+    if (!asisForm.checkValidity()) {
+      // Permite que el navegador maneje el mensaje nativo
+      return;
+    }
+
+    // Intercepta solo la primera vez para mostrar confetti
+    e.preventDefault();
+
+    // Si deshabilitas el botón, agrega un hidden 'action' para el PHP
+    let hidden = asisForm.querySelector('input[type="hidden"][name="action"]');
+    if(!hidden){
+      hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'action';
+      hidden.value = 'enviar';
+      asisForm.appendChild(hidden);
+    }
+
+    const submitBtn = asisForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    fired = true;          // marca para no volver a interceptar
+    fireConfetti();        // 🎉 animación
+    setTimeout(()=>{
+      // Enviar de verdad SIN disparar de nuevo el evento submit (no hay bucle)
+      asisForm.submit();   // nativo; no re-dispara el listener
+    }, 1200);
+  }, { capture: true });    // opcional: en captura, por si hay otros listeners
+}
