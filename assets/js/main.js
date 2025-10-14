@@ -1,3 +1,5 @@
+const body = document.querySelector("body");
+
 // Popup ventana emergente mapa
 const map = document.getElementById("map");
 const openMap = document.getElementById("open-map");

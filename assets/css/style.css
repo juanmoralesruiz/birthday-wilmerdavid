@@ -55,7 +55,7 @@ body {
 
 /* Imagen principal */
 .img-principal {
-  margin: 20px auto;
+  margin: clamp(1.25rem, 1.177rem + 0.345vw, 1.5rem) auto clamp(1.25rem, 0.737rem + 2.414vw, 3rem) auto;
 }
 
 .img-principal img {
@@ -68,28 +68,28 @@ body {
 }
 
 .verse img {
-  width: 52px;
+  width: clamp(3.25rem, 2.151rem + 5.172vw, 7rem);
   height: auto;
 }
 
 .verse p {
   color: var(--color-word);
   text-align: center;
-  margin: 0 10px;
-  font-size: 18px;
+  margin: 0 clamp(0.625rem, 0.369rem + 1.207vw, 1.5rem);
+  font-size: clamp(1.125rem, 0.649rem + 2.241vw, 2.75rem);
 }
 
 .verse p span {
-  font-size: 16px;
+  font-size: clamp(1rem, 0.597rem + 1.897vw, 2.375rem);
 }
 
 /* Sección fecha y hora */
 .img-date {
-  margin: 22px auto;
+  margin: clamp(1.375rem, 0.899rem + 2.241vw, 3rem) auto;
 }
 
 .img-date img {
-  width: 300px;
+  width: clamp(18.75rem, 15.086rem + 17.241vw, 31.25rem);
 }
 
 /* Sección ubicación */
@@ -105,15 +105,15 @@ body {
   justify-content: center;
   align-items: center;
   position: relative;
-  margin: 30px auto 20px auto;
+  margin: clamp(1.875rem, 1.509rem + 1.724vw, 3.125rem) auto clamp(1.25rem, 1.067rem + 0.862vw, 1.875rem) auto;
 }
 
 .asistencia-btn {
-  margin-top: 40px;
+  margin-top: clamp(2.5rem, 1.987rem + 2.414vw, 4.25rem);
 }
 
 .ubi-btn img, .asistencia-btn img {
-  width: 58px;
+  width: clamp(3.625rem, 3.369rem + 1.207vw, 4.5rem);
   position: absolute;
   left: 0;
 }
@@ -125,29 +125,29 @@ button {
     border: none;
     background-color: var(--color-btn);
     color: #FFFFFF;
-    padding: 10px 50px;
-    border-radius: 18px;
-    font-size: 22px;
+    padding: clamp(0.625rem, 0.515rem + 0.517vw, 1rem) clamp(3.125rem, 2.575rem + 2.586vw, 5rem);
+    border-radius: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem);
+    font-size: clamp(1.375rem, 1.338rem + 0.172vw, 1.5rem);
     cursor: pointer;
     margin-left: 28px;
 }
 
 #open-asis {
-  font-size: 18px;
-  padding: 2px 50px;
+  font-size: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem);
+  padding: clamp(0.125rem, 0.088rem + 0.172vw, 0.25rem) clamp(3.125rem, 2.722rem + 1.897vw, 4.5rem);
 }
 
 button:hover {
     background-color: var(--color-word);
     color: #FFFFFF;
-    transition: .3s;
+    transition: .4s;
 }
 
 .ubication p {
     text-align: center;
     color: #DDB762;
-    font-size: 17px;
-    margin: 4px auto;
+    font-size: clamp(1.063rem, 0.971rem + 0.431vw, 1.375rem);
+    margin: clamp(0.25rem, 0.14rem + 0.517vw, 0.625rem) auto;
 }
 
 .map {
@@ -176,23 +176,11 @@ button:hover {
 
 .modal-title {
     align-items: center;
-    width: 180px;
+    width: clamp(11.25rem, 10.884rem + 1.724vw, 12.5rem);
 }
 
 .asis .modal-title {
-  width: 200px;
-}
-
-.map-name {
-    font-family: "Concert One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    text-align: center;
-    background-color: var(--color-blue);
-    color: #FFFFFF;
-    border-radius: 6px;
-    padding: 6px 8px;
-    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+  width: clamp(12.5rem, 12.134rem + 1.724vw, 13.75rem);
 }
 
 iframe {
@@ -209,7 +197,7 @@ iframe {
 .foot-map {
   background-color: var(--color-btn);
   width: 100%;
-  height: 16px;
+  height: clamp(1rem, 0.927rem + 0.345vw, 1.25rem);
   position: absolute;
   bottom: 0;
 }
@@ -333,27 +321,27 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 
 .img-palomas img:first-child {
   position: absolute;
-  top: 30px;
-  left: 12vw;
-  width: 70px;
+  top: clamp(1.875rem, 1.377rem + 2.342vw, 2.5rem);
+  left: 11vw;
+  width: clamp(4rem, 3.204rem + 3.747vw, 5rem);
 }
 
 .img-palomas img:last-child {
   position: absolute;
-  top: 6px;
+  top: clamp(0.25rem, 0.449rem + -0.937vw, 0rem);
   right: 10vw;
-  width: 46px;
+  width: clamp(2.625rem, 2.028rem + 2.81vw, 3.375rem);
 }
 
 /* Pie de página */
 .footer {
   background-color: var(--color-btn);
   text-align: center;
-  padding: 8px 0;
+  padding: clamp(0.25rem, 0.177rem + 0.345vw, 0.5rem) 0;
 }
 
 .footer p {
-  font-size: 12px;
+  font-size: clamp(0.688rem, 0.669rem + 0.086vw, 0.75rem);
   font-family: Arial, Helvetica, sans-serif;
   color: #FFFFFF;
   margin: clamp(0.188rem, 0.163rem + 0.109vw, 0.25rem) 0;
@@ -403,7 +391,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 200px;
+  margin-top: clamp(12.5rem, 9.569rem + 13.793vw, 22.5rem);
 }
 
 .img-finales .arca {
@@ -412,10 +400,127 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 }
 
 .img-finales .arca img {
-  width: 340px;
+  width: clamp(21.25rem, 16.487rem + 22.414vw, 37.5rem);
 }
 
-.img-finales .olas {
+.img-finales .olas-1 {
   width: 100%;
   margin: 0;
+}
+
+.img-finales .olas-2, .img-finales .olas-3 {
+  display: none;
+}
+
+/* Estilo responsive */
+@media screen and (min-width:540px) {
+  body, .map, .asis {
+    background-image: url("../img/background-tablet.png");
+  }
+
+  .img-finales .olas-2 {
+    width: 100%;
+    margin: 0;
+    display: block;
+  }
+
+  .img-finales .olas-1, .img-finales .olas-3 {
+    display: none;
+  }
+
+  .img-palomas img:first-child {
+    left: 13vw;
+  }
+
+  .img-palomas img:last-child {
+    right: 13vw;
+  }
+
+  iframe {
+    width: 78%;
+  }
+
+  .asis form input {
+    width: 68%;
+  }
+
+  textarea {
+    width: 68%;
+    height: 24vh;
+  }
+
+  .radiobtn-container {
+    width: 68%;
+  }
+}
+
+@media screen and (min-width:768px) {
+  .asis form input {
+    width: 60%;
+  }
+
+  textarea {
+    width: 60%;
+    height: 28vh;
+  }
+
+  .radiobtn-container {
+    width: 60%;
+  }
+}
+
+@media screen and (min-width:1024px) {
+  body, .map, .asis {
+    background-image: url("../img/background-desktop.png");
+  }
+
+  .img-finales .olas-3 {
+    width: 100%;
+    margin: 0;
+    display: block;
+  }
+
+  .img-finales .olas-1, .img-finales .olas-2 {
+    display: none;
+  }
+
+  /* Imagen palomitas */
+  .img-palomas img:first-child {
+    top: 32px;
+    left: 14vw;
+    width: clamp(5.375rem, 4.982rem + 0.82vw, 5.75rem);
+  }
+
+  .img-palomas img:last-child {
+    top: 0;
+    right: 13vw;
+    width: clamp(3.5rem, 3.369rem + 0.273vw, 3.625rem);
+  }
+
+  iframe {
+    width: 60%;
+  }
+
+  .asis form input {
+    width: 48%;
+  }
+
+  textarea {
+    width: 48%;
+    height: 30vh;
+  }
+
+  .radiobtn-container {
+    width: 48%;
+  }
+}
+
+@media screen and (min-width:1300px) {
+  .img-palomas img:first-child {
+    left: 16vw;
+  }
+
+  .img-palomas img:last-child {
+    right: 14vw;
+  }
 }

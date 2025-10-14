@@ -122,8 +122,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
 
   <!-- Imagen palomitas -->
   <div class="img-palomas">
-    <img src="assets/img/palomas-der.png" alt="">
     <img src="assets/img/palomas-izq.png" alt="">
+    <img src="assets/img/palomas-der.png" alt="">
   </div>
 
   <!-- Imagenes finales -->
@@ -131,7 +131,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
     <div class="arca">
       <img src="assets/img/arca-noe.png" alt="">
     </div>
-    <img class="olas" src="assets/img/olas-movil.png" alt="">
+    <img class="olas-1" src="assets/img/olas-movil.png" alt="">
+    <img class="olas-2" src="assets/img/olas-tablet.png" alt="">
+    <img class="olas-3" src="assets/img/olas-desktop.png" alt="">
   </div>
 
   <!-- Pie de página -->
