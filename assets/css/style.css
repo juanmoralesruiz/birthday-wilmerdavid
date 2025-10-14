@@ -757,3 +757,177 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 
 
 
+/* === Olas finales con overscan + barco arriba (solo CSS) === */
+.img-finales{
+  position: relative;
+  overflow: hidden;
+  /* altura visible del “canal” de olas para conservar el alto del bloque */
+  --wave-h: clamp(5.625rem, 4.892rem + 3.448vw, 8.125rem);
+  padding-bottom: var(--wave-h);
+
+  /* cuánto “sobra” para que nunca se vea el borde en el vaivén */
+  --overscan: 18vw;            /* móvil */
+}
+@media (min-width:540px){  .img-finales{ --overscan: 14vw; } }  /* tablet */
+@media (min-width:1024px){ .img-finales{ --overscan: 10vw; } }  /* desktop */
+
+/* Barco POR ENCIMA de las olas, sin sacarlo del flujo */
+.img-finales .arca{
+  position: relative;
+  z-index: 2;                  /* por encima de las olas */
+  /* lo “metemos” un poquito en el canal del agua sin recortarlo */
+  --boat-overlap: 28px;
+  margin-bottom: calc(-1 * var(--boat-overlap));
+}
+
+/* Olas: absolutas al fondo, más anchas que el contenedor (overscan) */
+.img-finales .olas-1,
+.img-finales .olas-2,
+.img-finales .olas-3{
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;                  /* por detrás del barco */
+  width: calc(100% + var(--overscan));
+  height: auto;
+  transform: translateX(-50%);
+  will-change: transform;
+  animation: waveSwayOverscan 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Solo una ola visible por breakpoint, como ya tenías */
+.img-finales .olas-1{ display:block; }
+.img-finales .olas-2, .img-finales .olas-3{ display:none; }
+@media (min-width:540px){
+  .img-finales .olas-1{ display:none; }
+  .img-finales .olas-2{ display:block; }
+}
+@media (min-width:1024px){
+  .img-finales .olas-2{ display:none; }
+  .img-finales .olas-3{ display:block; }
+}
+
+/* Vaivén horizontal: se mueve solo hasta el overscan (no hay hueco) */
+@keyframes waveSwayOverscan{
+  to { transform: translateX(calc(-50% - var(--overscan))); }
+}
+
+
+
+/* ===== SOLO OLAS MOVIÉNDOSE + BARCO ENCIMA (sin tocar HTML/JS) ===== */
+.img-finales{
+  position: relative;
+  overflow: hidden;
+  /* altura visible del canal de olas */
+  --wave-h: clamp(5.625rem, 4.892rem + 3.448vw, 8.125rem);
+  padding-bottom: var(--wave-h);
+
+  /* sobrante para que nunca se vea el borde al moverse */
+  --overscan: 25vw;          /* móvil (generoso para evitar huecos) */
+}
+@media (min-width:540px){  .img-finales{ --overscan: 20vw; } }
+@media (min-width:1024px){ .img-finales{ --overscan: 15vw; } }
+
+/* Barco por encima del agua (en flujo) */
+.img-finales .arca{
+  position: relative;
+  z-index: 2;                /* por encima de las olas */
+  --boat-sink: 38px;         /* hundimiento; ajusta 30–48px a gusto */
+  margin-bottom: calc(-1 * var(--boat-sink));
+}
+
+/* OLAS: absolutas al fondo, más anchas y moviéndose solo hasta el overscan */
+.img-finales .olas-1,
+.img-finales .olas-2,
+.img-finales .olas-3{
+  position: absolute;
+  bottom: 0;
+  left: 0;                   /* clave: pegadas a la izquierda */
+  z-index: 0;                /* detrás del barco */
+  width: calc(100% + var(--overscan));
+  height: auto;
+  transform: translateX(0);
+  will-change: transform;
+  animation: waveSlideOverscan 10s linear infinite;
+  pointer-events: none;
+}
+
+/* Mostrar solo una ola por breakpoint (como ya hacías) */
+.img-finales .olas-1{ display:block; animation-duration:10s;}
+.img-finales .olas-2, .img-finales .olas-3{ display:none; }
+@media (min-width:540px){
+  .img-finales .olas-1{ display:none; }
+  .img-finales .olas-2{ display:block; animation-duration:10s; }
+}
+@media (min-width:1024px){
+  .img-finales .olas-2{ display:none; }
+  .img-finales .olas-3{ display:block; animation-duration:12s; }
+}
+
+/* Se desplaza únicamente el sobrante (no aparece hueco) */
+@keyframes waveSlideOverscan{
+  to { transform: translateX(calc(-1 * var(--overscan))); }
+}
+
+
+.img-finales {
+  padding: 35px;
+  margin-top: 0;
+}
+
+
+/* === Barquito flotando (suave y sin romper layout) === */
+.img-finales {
+  /* ajusta aquí a tu gusto */
+  --boat-bob: 4px;        /* amplitud vertical (2–6px) */
+  --boat-tilt: 2deg;      /* inclinación (1–3deg) */
+  --boat-speed: 6s;       /* velocidad (menos = más rápido) */
+}
+
+/* animamos SOLO la imagen del barco */
+.img-finales .arca img{
+  display: block;
+  transform-origin: 50% 90%;
+  animation: boatFloat var(--boat-speed) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes boatFloat{
+  0%   { transform: translate(0,0) rotate(0deg); }
+  25%  { transform: translate(3px, calc(-1 * var(--boat-bob))) rotate(var(--boat-tilt)); }
+  50%  { transform: translate(0,0) rotate(0deg); }
+  75%  { transform: translate(-3px, calc(-1 * var(--boat-bob))) rotate(calc(-1 * var(--boat-tilt))); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+
+
+/* === Palomitas flotando (suave, sin romper layout) === */
+.img-palomas{
+  /* Ajustes fáciles */
+  --dove-bob: 6px;     /* amplitud vertical (2–10px) */
+  --dove-tilt: 3deg;   /* inclinación (0–5deg) */
+  --dove-speed: 7s;    /* velocidad (menos = más rápido) */
+}
+
+.img-palomas img{
+  will-change: transform;
+  transform-origin: 50% 60%;
+  animation: doveFloat var(--dove-speed) ease-in-out infinite;
+}
+
+/* Ligeramente desfasadas entre sí */
+.img-palomas img:nth-child(1){ animation-delay: .2s; }
+.img-palomas img:nth-child(2){
+  animation-delay: .9s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes doveFloat{
+  0%   { transform: translate(0,0) rotate(0deg); }
+  25%  { transform: translate(3px, calc(-1 * var(--dove-bob))) rotate(var(--dove-tilt)); }
+  50%  { transform: translate(0,0) rotate(0deg); }
+  75%  { transform: translate(-3px, calc(-1 * var(--dove-bob))) rotate(calc(-1 * var(--dove-tilt))); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
