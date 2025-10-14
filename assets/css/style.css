@@ -957,3 +957,30 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 #app.show .img-principal{ transition-delay: .20s; }
 #app.show .verse        { transition-delay: .44s; }
 #app.show .img-date     { transition-delay: .58s; }
+
+
+
+/* === Banderitas (cintas) con viento suave === */
+.img-cintas{
+  /* Ajustes fáciles de tunear */
+  --flags-bob: 6px;     /* amplitud vertical (2–10px) */
+  --flags-tilt: .8deg; /* inclinación (0.5–2deg) */
+  --flags-skew: .6deg;   /* “tela” (0–2deg) */
+  --flags-speed: 7s;    /* velocidad (menos = más rápido) */
+}
+
+.img-cintas img{
+  will-change: transform;
+  transform-origin: 50% 0%; /* cuelga desde arriba */
+  animation: flagsSway var(--flags-speed) ease-in-out infinite;
+}
+
+@keyframes flagsSway{
+  0%   { transform: translateY(0) rotate(0) skewX(0); }
+  25%  { transform: translateY(calc(-1 * var(--flags-bob))) rotate(var(--flags-tilt)) skewX(var(--flags-skew)); }
+  50%  { transform: translateY(0) rotate(0) skewX(0); }
+  75%  { transform: translateY(calc(-1 * var(--flags-bob))) rotate(calc(-1 * var(--flags-tilt))) skewX(calc(-1 * var(--flags-skew))); }
+  100% { transform: translateY(0) rotate(0) skewX(0); }
+}
+
+
