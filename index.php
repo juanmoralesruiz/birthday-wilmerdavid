@@ -77,113 +77,111 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
 
   <div id="app">
     <!-- Cintas de colores -->
-  <div class="img-cintas">
-    <img src="assets/img/cintas.png" alt="">
-  </div>
-
-  <!-- Imagen principal -->
-  <div class="img-principal">
-    <img src="assets/img/principal.png" alt="">
-  </div>
-
-  <!-- Sección versículo -->
-  <div class="verse">
-    <img src="assets/img/verse-izq.png" alt="">
-    <p>Halló gracia ante<br>los ojos de Jehová<br><span>Gn 6:8</span></p>
-    <img src="assets/img/verse-der.png" alt="">
-  </div>
-
-  <!-- Sección fecha y hora -->
-  <div class="img-date">
-    <img src="assets/img/date.png" alt="">
-  </div>
-
-  <!-- Sección ubicación -->
-  <section class="ubication">
-    <div class="ubi-btn">
-      <img src="assets/img/cuquin.png" alt="">
-      <button id="open-map">UBICACIÓN</button>
+    <div class="img-cintas">
+      <img src="assets/img/cintas.png" alt="">
     </div>
-    <p>Av. América Oeste Mz. V Lte. 13<br>Urb. Natasha Alta - Trujillo<br>(Al costado del grifo Estrella de David)</p>
-  </section>
-  
-  <div class="map" id="map">
-    <img class="icon-close" id="close-map" src="assets/img/close-blue.png" alt="">
-    <img src="assets/img/ubicanos.png" alt="" class="modal-title">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.9148409814125!2d-79.05050502407883!3d-8.110153581145212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d0aaf21191b%3A0x6775c7aff5a57861!2zQ3VxdcOtbiAtIERpdmVyc2nDs24geSBtw6Fz!5e0!3m2!1sen!2spe!4v1759989297333!5m2!1sen!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <div class="foot-map"></div>
-  </div>
 
-  <!-- Sección dedicatoria -->
-  <section class="asistencia">
-    <div class="asistencia-btn">
-      <img src="assets/img/message.png" alt="">
-      <button id="open-asis">CONFIRMA TU<br>ASISTENCIA</button>
+    <!-- Imagen principal -->
+    <div class="img-principal">
+      <img src="assets/img/principal.png" alt="">
     </div>
-  </section>
 
-  <div class="asis" id="asis">
-    <img class="icon-close" id="close-asis" src="assets/img/close-blue.png" alt="">
-    <img src="assets/img/asistencia-dedicatoria.png" alt="" class="modal-title">
+    <!-- Sección versículo -->
+    <div class="verse">
+      <img src="assets/img/verse-izq.png" alt="">
+      <p>Halló gracia ante<br>los ojos de Jehová<br><span>Gn 6:8</span></p>
+      <img src="assets/img/verse-der.png" alt="">
+    </div>
 
-    <form method="POST">
-      <!-- Nombre precargado y bloqueado -->
-      <input type="text" name="txtName" value="<?php echo $invitado['nombres']; ?>" readonly>
+    <!-- Sección fecha y hora -->
+    <div class="img-date">
+      <img src="assets/img/date.png" alt="">
+    </div>
 
-      <div class="radiobtn-container" id="radioBox">
-        <p>Confirma tu asistencia</p>
-        <label>
-          <input class="radiobtn" type="radio" name="asistencia" value="asistira" required
-            <?php echo ($invitado['estado']=='asistira')?'checked':''; ?>>
-            Sí asistiré
-        </label>
-        <label>
-          <input class="radiobtn" type="radio" name="asistencia" value="no-asistira" required
-            <?php echo ($invitado['estado']=='no-asistira')?'checked':''; ?>>
-            No podré asistir
-        </label>
+    <!-- Sección ubicación -->
+    <section class="ubication">
+      <div class="ubi-btn">
+        <img src="assets/img/cuquin.png" alt="">
+        <button id="open-map">UBICACIÓN</button>
       </div>
-
-      <!-- Mensaje -->
-      <textarea name="txtMensaje" placeholder="Comparte con nosotros un mensajito lleno de cariño para Wilmer David"><?php echo $invitado['mensaje']; ?></textarea>
-
-      <button class="ubi-btn" type="submit" name="action" value="enviar">CONFIRMAR</button>
-    </form>
-    <div class="foot-map"></div>
-  </div>
-
-  <!-- Imagen palomitas -->
-  <div class="img-palomas">
-    <img src="assets/img/palomas-izq.png" alt="">
-    <img src="assets/img/palomas-der.png" alt="">
-  </div>
-
-  <!-- Imagenes finales -->
-  <div class="img-finales">
-    <div class="arca">
-      <img src="assets/img/arca-noe.png" alt="">
+      <p>Av. América Oeste Mz. V Lte. 13<br>Urb. Natasha Alta - Trujillo<br>(Al costado del grifo Estrella de David)</p>
+    </section>
+  
+    <div class="map" id="map">
+      <img class="icon-close" id="close-map" src="assets/img/close-blue.png" alt="">
+      <img src="assets/img/ubicanos.png" alt="" class="modal-title">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.9148409814125!2d-79.05050502407883!3d-8.110153581145212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d0aaf21191b%3A0x6775c7aff5a57861!2zQ3VxdcOtbiAtIERpdmVyc2nDs24geSBtw6Fz!5e0!3m2!1sen!2spe!4v1759989297333!5m2!1sen!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="foot-map"></div>
     </div>
-    <img class="olas-1" src="assets/img/olas-movil.png" alt="">
-    <img class="olas-2" src="assets/img/olas-tablet.png" alt="">
-    <img class="olas-3" src="assets/img/olas-desktop.png" alt="">
-  </div>
 
-  <!-- Pie de página -->
-  <footer class="footer">
-    <p>© 2025 Todos los derechos reservados</p>
-    <p>MR Studio | Diseño & Desarrollo</p>
-    <div class="footer-social">
-      <a href="https://wa.link/37cpyg" target="_blank"><span class="ic--baseline-whatsapp"></span></a>
-      <a href="https://www.instagram.com/mr.studio.dev/" target="_blank"><span class="mdi--instagram"></span></a>
+    <!-- Sección dedicatoria -->
+    <section class="asistencia">
+      <div class="asistencia-btn">
+        <img src="assets/img/message.png" alt="">
+        <button id="open-asis">CONFIRMA TU<br>ASISTENCIA</button>
+      </div>
+    </section>
+
+    <div class="asis" id="asis">
+      <img class="icon-close" id="close-asis" src="assets/img/close-blue.png" alt="">
+      <img src="assets/img/asistencia-dedicatoria.png" alt="" class="modal-title">
+
+      <form method="POST">
+        <!-- Nombre precargado y bloqueado -->
+        <input type="text" name="txtName" value="<?php echo $invitado['nombres']; ?>" readonly>
+
+        <div class="radiobtn-container" id="radioBox">
+          <p>Confirma tu asistencia</p>
+          <label>
+            <input class="radiobtn" type="radio" name="asistencia" value="asistira" required <?php echo ($invitado['estado']=='asistira')?'checked':''; ?>>
+            Sí asistiré
+          </label>
+          <label>
+            <input class="radiobtn" type="radio" name="asistencia" value="no-asistira" required <?php echo ($invitado['estado']=='no-asistira')?'checked':''; ?>>
+            No podré asistir
+          </label>
+        </div>
+
+        <!-- Mensaje -->
+        <textarea name="txtMensaje" placeholder="Comparte con nosotros un mensajito lleno de cariño para Wilmer David"><?php echo $invitado['mensaje']; ?></textarea>
+
+        <button class="ubi-btn" type="submit" name="action" value="enviar">CONFIRMAR</button>
+      </form>
+      <div class="foot-map"></div>
     </div>
-  </footer>
+
+    <!-- Imagen palomitas -->
+    <div class="img-palomas">
+      <img src="assets/img/palomas-izq.png" alt="">
+      <img src="assets/img/palomas-der.png" alt="">
+    </div>
+
+    <!-- Imagenes finales -->
+    <div class="img-finales">
+      <div class="arca">
+        <img src="assets/img/arca-noe.png" alt="">
+      </div>
+      <img class="olas-1" src="assets/img/olas-movil.png" alt="">
+      <img class="olas-2" src="assets/img/olas-tablet.png" alt="">
+      <img class="olas-3" src="assets/img/olas-desktop.png" alt="">
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+      <p>© 2025 Todos los derechos reservados</p>
+      <p>MR Studio | Diseño & Desarrollo</p>
+      <div class="footer-social">
+        <a href="https://wa.link/37cpyg" target="_blank"><span class="ic--baseline-whatsapp"></span></a>
+        <a href="https://www.instagram.com/mr.studio.dev/" target="_blank"><span class="mdi--instagram"></span></a>
+      </div>
+    </footer>
   </div>
 
-    <!-- Botón para mutear/activar música -->
-<button id="musicToggle" class="music-btn" aria-label="Pausar música" aria-pressed="true" hidden></button>
+  <!-- Botón para mutear/activar música -->
+  <button id="musicToggle" class="music-btn" aria-label="Pausar música" aria-pressed="true" hidden></button>
 
-<!-- Audio de fondo (cambia la ruta del mp3) -->
-<audio id="bgMusic" src="assets/audio/esto-es-una-fiesta.mp3" preload="auto" loop></audio>
+  <!-- Audio de fondo (cambia la ruta del mp3) -->
+  <audio id="bgMusic" src="assets/audio/esto-es-una-fiesta.mp3" preload="auto" loop></audio>
 
   <script src="assets/js/main.js?v=2"></script>
 

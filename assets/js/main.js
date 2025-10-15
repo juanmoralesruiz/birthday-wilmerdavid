@@ -26,7 +26,6 @@ map.addEventListener('click', (e)=> { if(e.target.id === 'map') closePanel(map);
 window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && map.classList.contains('show')) closePanel(map); });
 
 
-
 // Popup ventana emergente asistencia
 const asis = document.getElementById("asis");
 const openAsis = document.getElementById("open-asis");
@@ -38,8 +37,6 @@ closeAsis.addEventListener("click", () => closePanel(asis));
 /* Cerrar con fondo y ESC */
 asis.addEventListener('click', (e)=> { if(e.target.id === 'asis') closePanel(asis); });
 window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && asis.classList.contains('show')) closePanel(asis); });
-
-
 
 
 /* ===== COVER: abrir invitación al clic ===== */
@@ -91,8 +88,6 @@ window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && asis.classLi
 })();
 
 
-
-
 /* === Confetti desde arriba (ya lo tienes definido) === */
 function fireConfetti(duration=1200, count=70){
   const cont = document.createElement('div');
@@ -122,22 +117,17 @@ function fireConfetti(duration=1200, count=70){
 /* === Envío del formulario SIN bucle === */
 const asisForm = document.querySelector('#asis form');
 if (asisForm){
-  let fired = false; // evita re-entradas
+  let fired = false;
 
   asisForm.addEventListener('submit', (e)=>{
-    // Si ya disparamos, dejamos que el submit nativo continúe.
     if (fired) return;
 
-    // Valida primero (deja que el browser muestre mensajes si falta algo)
     if (!asisForm.checkValidity()) {
-      // Permite que el navegador maneje el mensaje nativo
       return;
     }
 
-    // Intercepta solo la primera vez para mostrar confetti
     e.preventDefault();
 
-    // Si deshabilitas el botón, agrega un hidden 'action' para el PHP
     let hidden = asisForm.querySelector('input[type="hidden"][name="action"]');
     if(!hidden){
       hidden = document.createElement('input');
@@ -150,15 +140,13 @@ if (asisForm){
     const submitBtn = asisForm.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
 
-    fired = true;          // marca para no volver a interceptar
-    fireConfetti();        // 🎉 animación
+    fired = true;
+    fireConfetti();
     setTimeout(()=>{
-      // Enviar de verdad SIN disparar de nuevo el evento submit (no hay bucle)
-      asisForm.submit();   // nativo; no re-dispara el listener
+      asisForm.submit();
     }, 1200);
-  }, { capture: true });    // opcional: en captura, por si hay otros listeners
+  }, { capture: true });
 }
-
 
 
 /* === Música: play al entrar y botón para pausar/reanudar === */
@@ -176,23 +164,20 @@ function updateMusicUI(paused){
     musicBtn.setAttribute('aria-pressed','true');
     musicBtn.setAttribute('aria-label','Pausar música');
   }
-  musicBtn.hidden = false; // aseguramos que se vea el botón
+  musicBtn.hidden = false;
 }
 
 function startMusic(){
   if (!bgMusic) return;
-  bgMusic.volume = 0.6; // ajusta a gusto
-  // Intentar reproducir tras la interacción del usuario
+  bgMusic.volume = 0.6;
   bgMusic.play()
     .then(()=> updateMusicUI(false))
     .catch(()=> {
-      // Algunos navegadores piden otra interacción: mostramos el botón en "pausa"
       updateMusicUI(true);
     });
 }
 
 if (musicBtn && bgMusic) {
-  // toggle manual
   musicBtn.addEventListener('click', ()=>{
     if (bgMusic.paused) {
       bgMusic.play().then(()=> updateMusicUI(false));

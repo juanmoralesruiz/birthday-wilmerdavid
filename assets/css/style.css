@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Concert+One&display=swap');
 
 @font-face {
-    font-family: "abhayalibre-medium";
-    src: url("../fonts/abhayalibre-medium.ttf") format("truetype");
+  font-family: "abhayalibre-medium";
+  src: url("../fonts/abhayalibre-medium.ttf") format("truetype");
 }
 
 @font-face {
-    font-family: "adlamdisplay-regular";
-    src: url("../fonts/adlamdisplay-regular.ttf") format("truetype");
+  font-family: "adlamdisplay-regular";
+  src: url("../fonts/adlamdisplay-regular.ttf") format("truetype");
 }
 
 :root {
@@ -26,10 +26,10 @@
 
 body {
   background-image: url('../img/background-movil.png');
-  background-size: cover;            /* Que ocupe toda la pantalla */
-  background-position: center top;   /* Centrada, empezando desde arriba */
-  background-repeat: no-repeat;      
-  background-attachment: fixed;      /* Fijo al hacer scroll */
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   height: 100dvh;
 }
 
@@ -40,7 +40,7 @@ body {
 }
 
 .block-scroll {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 /* Cintas de colores */
@@ -95,9 +95,9 @@ body {
 /* Sección ubicación */
 
 .ubication, .asistencia {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .ubi-btn, .asistencia-btn {
@@ -119,17 +119,17 @@ body {
 }
 
 button {
-    font-family: "Concert One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    border: none;
-    background-color: var(--color-btn);
-    color: #FFFFFF;
-    padding: clamp(0.625rem, 0.515rem + 0.517vw, 1rem) clamp(3.125rem, 2.575rem + 2.586vw, 5rem);
-    border-radius: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem);
-    font-size: clamp(1.375rem, 1.338rem + 0.172vw, 1.5rem);
-    cursor: pointer;
-    margin-left: 28px;
+  font-family: "Concert One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  border: none;
+  background-color: var(--color-btn);
+  color: #FFFFFF;
+  padding: clamp(0.625rem, 0.515rem + 0.517vw, 1rem) clamp(3.125rem, 2.575rem + 2.586vw, 5rem);
+  border-radius: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem);
+  font-size: clamp(1.375rem, 1.338rem + 0.172vw, 1.5rem);
+  cursor: pointer;
+  margin-left: 28px;
 }
 
 #open-asis {
@@ -138,16 +138,16 @@ button {
 }
 
 button:hover {
-    background-color: var(--color-word);
-    color: #FFFFFF;
-    transition: .4s;
+  background-color: var(--color-word);
+  color: #FFFFFF;
+  transition: .4s;
 }
 
 .ubication p {
-    text-align: center;
-    color: #DDB762;
-    font-size: clamp(1.063rem, 0.971rem + 0.431vw, 1.375rem);
-    margin: clamp(0.25rem, 0.14rem + 0.517vw, 0.625rem) auto;
+  text-align: center;
+  color: #DDB762;
+  font-size: clamp(1.063rem, 0.971rem + 0.431vw, 1.375rem);
+  margin: clamp(0.25rem, 0.14rem + 0.517vw, 0.625rem) auto;
 }
 
 .map {
@@ -156,10 +156,10 @@ button:hover {
   background-position: center;
   width: 100vw;
   height: 100dvh;
-  display: none;                 /* <- como lo tenías */
-  flex-direction: column;        /* <- como lo tenías */
-  align-items: center;           /* <- como lo tenías */
-  justify-content: center;       /* <- como lo tenías */
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   position: fixed;
   top: 0;
   z-index: 10;
@@ -170,24 +170,23 @@ button:hover {
   transition: opacity .35s ease, visibility .35s ease;
 }
 .map.show {
-  /* cuando abre, mantenemos tu layout (flex) */
   display: flex;
   opacity: 1;
   visibility: visible;
 }
 
 .icon-close {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: clamp(1.625rem, 1.552rem + 0.345vw, 1.875rem);
-    margin: clamp(1rem, 0.927rem + 0.345vw, 1.25rem) clamp(1rem, 0.927rem + 0.345vw, 1.25rem) 0 0;
-    cursor: pointer;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(1.625rem, 1.552rem + 0.345vw, 1.875rem);
+  margin: clamp(1rem, 0.927rem + 0.345vw, 1.25rem) clamp(1rem, 0.927rem + 0.345vw, 1.25rem) 0 0;
+  cursor: pointer;
 }
 
 .modal-title {
-    align-items: center;
-    width: clamp(11.25rem, 10.884rem + 1.724vw, 12.5rem);
+  align-items: center;
+  width: clamp(11.25rem, 10.884rem + 1.724vw, 12.5rem);
 }
 
 .asis .modal-title {
@@ -195,14 +194,14 @@ button:hover {
 }
 
 iframe {
-    width: 88%;
-    height: 72dvh;
-    border-radius: clamp(0.375rem, 0.338rem + 0.172vw, 0.5rem);
-    z-index: 2;
-    margin: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem) auto;
-    box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
-    -webkit-box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
-    -moz-box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
+  width: 88%;
+  height: 72dvh;
+  border-radius: clamp(0.375rem, 0.338rem + 0.172vw, 0.5rem);
+  z-index: 2;
+  margin: clamp(1.125rem, 1.052rem + 0.345vw, 1.375rem) auto;
+  box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
+  -webkit-box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
+  -moz-box-shadow: 0px 0px 4px 2px rgba(102,75,58,0.65);
 }
 
 .foot-map {
@@ -213,15 +212,14 @@ iframe {
   bottom: 0;
 }
 
-
 .asis {
   background-image: url("../img/background-movil.png");
   width: 100vw;
   height: 100dvh;
-  display: none;                 /* <- como lo tenías */
-  flex-direction: column;        /* <- como lo tenías */
-  align-items: center;           /* <- como lo tenías */
-  justify-content: center;       /* <- como lo tenías */
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   position: fixed;
   top: 0;
   z-index: 10;
@@ -231,110 +229,104 @@ iframe {
   visibility: hidden;
   transition: opacity .35s ease, visibility .35s ease;
 }
+
 .asis.show {
-  /* cuando abre, mantenemos tu layout (flex) */
   display: flex;
   opacity: 1;
   visibility: visible;
 }
 
 .asis-btn {
-    padding: clamp(0.625rem, 0.552rem + 0.326vw, 0.813rem) clamp(1.125rem, 0.978rem + 0.652vw, 1.5rem);
-    border-radius: clamp(0.75rem, 0.701rem + 0.217vw, 0.875rem);
-    margin-top: clamp(1.5rem, 0.57rem + 2.254vh, 2.5rem);
+  padding: clamp(0.625rem, 0.552rem + 0.326vw, 0.813rem) clamp(1.125rem, 0.978rem + 0.652vw, 1.5rem);
+  border-radius: clamp(0.75rem, 0.701rem + 0.217vw, 0.875rem);
+  margin-top: clamp(1.5rem, 0.57rem + 2.254vh, 2.5rem);
 }
 
-.asis form { width: 100%; display: flex; flex-direction: column; align-items: center; margin: 30px auto; }
-
-/* .asis form {
-  transform: translateY(14px);
-  opacity: 0;
-  transition: transform .35s ease, opacity .35s ease;
+.asis form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px auto;
 }
-
-.asis.show form {
-  transform: none;
-  opacity: 1;
-} */
 
 .asis form input {
-    width: 74%;
-    height: clamp(1.25rem, 1.018rem + 0.563vh, 1.5rem);
-    border: 1px solid #000000;
-    background-color: #FFFFFF;
-    margin: 8px 0;
-    border-radius: 3px;
-    padding: 14px;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #494949;
-    font-size: clamp(0.875rem, 0.838rem + 0.172vw, 1rem);
+  width: 74%;
+  height: clamp(1.25rem, 1.018rem + 0.563vh, 1.5rem);
+  border: 1px solid #000000;
+  background-color: #FFFFFF;
+  margin: 8px 0;
+  border-radius: 3px;
+  padding: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #494949;
+  font-size: clamp(0.875rem, 0.838rem + 0.172vw, 1rem);
 }
 
 .asis form input:focus, textarea:focus {
-    outline: none;
-    border: 2px solid var(--color-btn);
+  outline: none;
+  border: 2px solid var(--color-btn);
 }
 
 textarea {
-    all: unset;
-    width: 74%;
-    height: 24vh;
-    background-color: #FFFFFF;
-    border-radius: 3px;
-    text-align: justify;
-    field-sizing: content;
-    margin-top: 4px;
-    padding: 5px;
-    color: #494949;
-    font-family: Arial, Helvetica, sans-serif;
-    border: 1px solid #000000;
-    font-size: clamp(0.875rem, 0.838rem + 0.172vw, 1rem);
-    font-weight: 100;
+  all: unset;
+  width: 74%;
+  height: 24vh;
+  background-color: #FFFFFF;
+  border-radius: 3px;
+  text-align: justify;
+  field-sizing: content;
+  margin-top: 4px;
+  padding: 5px;
+  color: #494949;
+  font-family: Arial, Helvetica, sans-serif;
+  border: 1px solid #000000;
+  font-size: clamp(0.875rem, 0.838rem + 0.172vw, 1rem);
+  font-weight: 100;
 }
 
 textarea::content {
-    padding: 5px;
+  padding: 5px;
 }
 
 textarea::placeholder, input::placeholder, .radiobtn-container p {
-    padding: 5px;
-    font-size: clamp(0.875rem, 0.851rem + 0.109vw, 0.938rem);
-    font-family: Arial, Helvetica, sans-serif;
-    color: #494949;
+  padding: 5px;
+  font-size: clamp(0.875rem, 0.851rem + 0.109vw, 0.938rem);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #494949;
 }
 
-
 .radiobtn-container {
-    border: 1px solid #000000;
-    background-color: #FFFFFF;
-    width: 74%;
-    border-radius: 3px;
-    padding: 5px;
-    margin-bottom: 4px;
+  border: 1px solid #000000;
+  background-color: #FFFFFF;
+  width: 74%;
+  border-radius: 3px;
+  padding: 5px;
+  margin-bottom: 4px;
 }
 
 .radiobtn-container p {
-    text-align: left;
-    margin-bottom: 2px;
+  text-align: left;
+  margin-bottom: 2px;
 }
 
 .radiobtn-container label {
-    display: flex;
-    font-size: clamp(0.875rem, 0.851rem + 0.109vw, 0.938rem);
-    font-family: Arial, Helvetica, sans-serif;
-    color: #494949;
-    align-items: center;
-    margin: 4px 0;
+  display: flex;
+  font-size: clamp(0.875rem, 0.851rem + 0.109vw, 0.938rem);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #494949;
+  align-items: center;
+  margin: 4px 0;
 }
 
 .radiobtn-container .radiobtn {
-    width: clamp(1rem, 0.963rem + 0.172vw, 1.125rem);
-    margin: 0 clamp(0.5rem, 0.463rem + 0.172vw, 0.625rem);
-    cursor: pointer;
+  width: clamp(1rem, 0.963rem + 0.172vw, 1.125rem);
+  margin: 0 clamp(0.5rem, 0.463rem + 0.172vw, 0.625rem);
+  cursor: pointer;
 }
 
 .radiobtn-container.active {
-    border: 2px solid #664B3A;
+  border: 2px solid #664B3A;
 }
 
 .asis form button {
@@ -375,42 +367,42 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 }
 
 .footer-social {
-    margin-top: clamp(0.438rem, 0.364rem + 0.326vw, 0.625rem);
+  margin-top: clamp(0.438rem, 0.364rem + 0.326vw, 0.625rem);
 }
 
 .ic--baseline-whatsapp {
-    display: inline-block;
-    width: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
-    height: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
-    margin: 0 8px;
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01m-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18l-3.12.82l.83-3.04l-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24c2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81c-.23-.08-.39-.12-.56.12c-.17.25-.64.81-.78.97c-.14.17-.29.19-.54.06c-.25-.12-1.05-.39-1.99-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.14-.25-.02-.38.11-.51c.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31c-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74c.59.26 1.05.41 1.41.52c.59.19 1.13.16 1.56.1c.48-.07 1.47-.6 1.67-1.18c.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28'/%3E%3C/svg%3E");
-    background-color: #ffffff;
-    -webkit-mask-image: var(--svg);
-    mask-image: var(--svg);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
+  display: inline-block;
+  width: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
+  height: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
+  margin: 0 8px;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01m-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18l-3.12.82l.83-3.04l-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24c2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81c-.23-.08-.39-.12-.56.12c-.17.25-.64.81-.78.97c-.14.17-.29.19-.54.06c-.25-.12-1.05-.39-1.99-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.14-.25-.02-.38.11-.51c.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31c-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74c.59.26 1.05.41 1.41.52c.59.19 1.13.16 1.56.1c.48-.07 1.47-.6 1.67-1.18c.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28'/%3E%3C/svg%3E");
+  background-color: #ffffff;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .mdi--instagram {
-    display: inline-block;
-    width: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
-    height: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
-    margin: 0 8px;
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3'/%3E%3C/svg%3E");
-    background-color: #ffffff;
-    -webkit-mask-image: var(--svg);
-    mask-image: var(--svg);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
+  display: inline-block;
+  width: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
+  height: clamp(1.188rem, 1.114rem + 0.326vw, 1.375rem);
+  margin: 0 8px;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3'/%3E%3C/svg%3E");
+  background-color: #ffffff;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .ic--baseline-whatsapp:hover, .mdi--instagram:hover {
-    background-color: var(--color-word);
-    transition: .3s;
+  background-color: var(--color-word);
+  transition: .3s;
 }
 
 /* Imágenes finales */
@@ -552,21 +544,24 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   }
 }
 
-
-
 /* ===========================
-   COVER TEMA ARCA DE NOÉ
+  COVER TEMA ARCA DE NOÉ
    =========================== */
 .cover-noe {
   position: fixed; inset: 0; z-index: 9999;
   display: grid; place-items: center;
   overflow: hidden;
-  /* degradé de cielo */
   background-image: url(../img/background-desktop.png);
 }
 
 /* Cielo y arcoíris */
-.noe-sky { position: absolute; inset: 0; pointer-events: none; }
+.noe-sky {
+  position:
+  absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .noe-rainbow {
   position: absolute; left: 50%; top: -10%;
   width: 120vmin; height: 120vmin; transform: translateX(-50%);
@@ -584,16 +579,23 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
     5vmin -1vmin 0 -1.5vmin #ffffffb3;
   animation: cloudFloat 22s ease-in-out infinite;
 }
+
 .noe-cloud.c1 { left: 8%;  top: 12%; animation-delay: 0s; }
 .noe-cloud.c2 { right: 10%; top: 18%; animation-delay: 3s; }
 .noe-cloud.c3 { left: 18%; top: 26%; animation-delay: 6s; }
+
 @keyframes cloudFloat {
   0%,100% { transform: translateX(0) }
   50% { transform: translateX(18px) }
 }
 
 /* Contenedor central */
-.cover-content { position: relative; width: min(560px, 90vw); display: grid; place-items: center; }
+.cover-content {
+  position: relative;
+  width: min(560px, 90vw);
+  display: grid;
+  place-items: center;
+}
 
 .cover-card {
   position: relative;
@@ -626,6 +628,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   transition: transform .12s ease, box-shadow .3s ease;
   margin-left: 0;
 }
+
 .cover-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px #c2c2c2; }
 .cover-btn:active { transform: translateY(0) scale(.98); }
 
@@ -658,13 +661,6 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 .cover.hide { animation: coverOut .6s ease forwards; }
 @keyframes coverOut { to { opacity: 0; transform: scale(1.02); visibility: hidden; } }
 
-/* Accesibilidad: si el usuario prefiere menos movimiento, mostramos sin animar */
-/* @media (prefers-reduced-motion: reduce) {
-  .noe-cloud, .noe-dove, .noe-waves img { animation: none !important; }
-  .cover.hide, #app.show { animation: none !important; }
-  #app { opacity: 1 !important; visibility: visible !important; }
-} */
-
 /* ===== Olas con OVERSCAN (sin huecos) ===== */
 .noe-waves {
   position: absolute;
@@ -677,9 +673,9 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 }
 
 /* Define cuánto “sobra” a la derecha */
-.noe-waves { --overscan: 18vw; } /* móvil */
-@media (min-width:540px){ .noe-waves{ --overscan: 14vw; } } /* tablet */
-@media (min-width:1024px){ .noe-waves{ --overscan: 10vw; } } /* desktop */
+.noe-waves { --overscan: 18vw; }
+@media (min-width:540px){ .noe-waves{ --overscan: 14vw; } }
+@media (min-width:1024px){ .noe-waves{ --overscan: 10vw; } }
 
 /* Las imágenes son un poco más anchas que el contenedor */
 .noe-waves img {
@@ -737,25 +733,23 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  z-index: 99999; /* por encima de los modales */
+  z-index: 99999;
 }
+
 .confetti{
   position: absolute;
   top: -10px;
   width: 10px;
   height: 14px;
   opacity: .95;
-  background: #FFD670; /* color base; los demás se setean por JS */
+  background: #FFD670;
   transform: rotate(15deg);
   animation: confetti-fall linear forwards;
 }
+
 @keyframes confetti-fall{
   to { transform: translateY(110vh) rotate(360deg); opacity: 1; }
 }
-
-
-
-
 
 /* === Olas finales con overscan + barco arriba (solo CSS) === */
 .img-finales{
@@ -766,16 +760,16 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   padding-bottom: var(--wave-h);
 
   /* cuánto “sobra” para que nunca se vea el borde en el vaivén */
-  --overscan: 18vw;            /* móvil */
+  --overscan: 18vw;
 }
-@media (min-width:540px){  .img-finales{ --overscan: 14vw; } }  /* tablet */
-@media (min-width:1024px){ .img-finales{ --overscan: 10vw; } }  /* desktop */
+
+@media (min-width:540px){  .img-finales{ --overscan: 14vw; } }
+@media (min-width:1024px){ .img-finales{ --overscan: 10vw; } }
 
 /* Barco POR ENCIMA de las olas, sin sacarlo del flujo */
 .img-finales .arca{
   position: relative;
-  z-index: 2;                  /* por encima de las olas */
-  /* lo “metemos” un poquito en el canal del agua sin recortarlo */
+  z-index: 2;
   --boat-overlap: 28px;
   margin-bottom: calc(-1 * var(--boat-overlap));
 }
@@ -787,7 +781,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   position: absolute;
   left: 50%;
   bottom: 0;
-  z-index: 0;                  /* por detrás del barco */
+  z-index: 0;
   width: calc(100% + var(--overscan));
   height: auto;
   transform: translateX(-50%);
@@ -799,10 +793,12 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 /* Solo una ola visible por breakpoint, como ya tenías */
 .img-finales .olas-1{ display:block; }
 .img-finales .olas-2, .img-finales .olas-3{ display:none; }
+
 @media (min-width:540px){
   .img-finales .olas-1{ display:none; }
   .img-finales .olas-2{ display:block; }
 }
+
 @media (min-width:1024px){
   .img-finales .olas-2{ display:none; }
   .img-finales .olas-3{ display:block; }
@@ -813,19 +809,17 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   to { transform: translateX(calc(-50% - var(--overscan))); }
 }
 
-
-
 /* ===== SOLO OLAS MOVIÉNDOSE + BARCO ENCIMA (sin tocar HTML/JS) ===== */
 .img-finales{
   position: relative;
   overflow: hidden;
-  /* altura visible del canal de olas */
   --wave-h: clamp(5.625rem, 4.892rem + 3.448vw, 8.125rem);
   padding-bottom: var(--wave-h);
 
   /* sobrante para que nunca se vea el borde al moverse */
-  --overscan: 25vw;          /* móvil (generoso para evitar huecos) */
+  --overscan: 25vw;
 }
+
 @media (min-width:540px){  .img-finales{ --overscan: 20vw; } }
 @media (min-width:1024px){ .img-finales{ --overscan: 15vw; } }
 
@@ -870,19 +864,16 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   to { transform: translateX(calc(-1 * var(--overscan))); }
 }
 
-
 .img-finales {
   padding: 35px;
   margin-top: 0;
 }
 
-
 /* === Barquito flotando (suave y sin romper layout) === */
 .img-finales {
-  /* ajusta aquí a tu gusto */
-  --boat-bob: 4px;        /* amplitud vertical (2–6px) */
-  --boat-tilt: 2deg;      /* inclinación (1–3deg) */
-  --boat-speed: 6s;       /* velocidad (menos = más rápido) */
+  --boat-bob: 4px;
+  --boat-tilt: 2deg;
+  --boat-speed: 6s;
 }
 
 /* animamos SOLO la imagen del barco */
@@ -901,14 +892,11 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   100% { transform: translate(0,0) rotate(0deg); }
 }
 
-
-
 /* === Palomitas flotando (suave, sin romper layout) === */
 .img-palomas{
-  /* Ajustes fáciles */
-  --dove-bob: 6px;     /* amplitud vertical (2–10px) */
-  --dove-tilt: 3deg;   /* inclinación (0–5deg) */
-  --dove-speed: 7s;    /* velocidad (menos = más rápido) */
+  --dove-bob: 6px;
+  --dove-tilt: 3deg;
+  --dove-speed: 7s
 }
 
 .img-palomas img{
@@ -919,6 +907,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 
 /* Ligeramente desfasadas entre sí */
 .img-palomas img:nth-child(1){ animation-delay: .2s; }
+
 .img-palomas img:nth-child(2){
   animation-delay: .9s;
   animation-direction: alternate-reverse;
@@ -931,8 +920,6 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   75%  { transform: translate(-3px, calc(-1 * var(--dove-bob))) rotate(calc(-1 * var(--dove-tilt))); }
   100% { transform: translate(0,0) rotate(0deg); }
 }
-
-
 
 /* === Reveal tras cerrar la pantalla inicial (sin cambiar HTML/JS) === */
 /* Estado inicial: ocultos mientras #app NO tenga .show */
@@ -958,15 +945,12 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 #app.show .verse        { transition-delay: .44s; }
 #app.show .img-date     { transition-delay: .58s; }
 
-
-
 /* === Banderitas (cintas) con viento suave === */
 .img-cintas{
-  /* Ajustes fáciles de tunear */
-  --flags-bob: 6px;     /* amplitud vertical (2–10px) */
-  --flags-tilt: .8deg; /* inclinación (0.5–2deg) */
-  --flags-skew: .6deg;   /* “tela” (0–2deg) */
-  --flags-speed: 7s;    /* velocidad (menos = más rápido) */
+  --flags-bob: 6px;
+  --flags-tilt: .8deg;
+  --flags-skew: .6deg;
+  --flags-speed: 7s;
 }
 
 .img-cintas img{
@@ -983,9 +967,6 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   100% { transform: translateY(0) rotate(0) skewX(0); }
 }
 
-
-
-
 /* === Botón de música flotante === */
 .music-btn{
   position: fixed;
@@ -1001,6 +982,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   cursor: pointer;
   transition: transform .15s ease, box-shadow .3s ease, background .3s ease;
 }
+
 .music-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.22); }
 .music-btn:active{ transform: translateY(0) scale(.98); }
 
@@ -1011,7 +993,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   width: 56%;
   height: 56%;
   margin: 22%;
-  background-color: #000;              /* color del icono */
+  background-color: #000;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -1040,7 +1022,7 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   height: clamp(40px, 5vw, 48px);
   border: none;
   border-radius: 9999px;
-  background: #ffffff;           /* tu amarillo */
+  background: #ffffff;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.384);
   padding: 0;
 }
@@ -1055,4 +1037,3 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
 /* hover/active opcional (suave) */
 .music-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.22); background: #fff; }
 .music-btn:active{ transform: translateY(0) scale(.98); }
-
