@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: "abhayalibre-medium";
-    src: url("../fonts/abhayalibre_medium.ttf") format("truetype");
+    src: url("../fonts/abhayalibre-medium.ttf") format("truetype");
 }
 
 @font-face {
@@ -983,4 +983,76 @@ textarea::placeholder, input::placeholder, .radiobtn-container p {
   100% { transform: translateY(0) rotate(0) skewX(0); }
 }
 
+
+
+
+/* === Botón de música flotante === */
+.music-btn{
+  position: fixed;
+  right: clamp(12px, 2.5vw, 18px);
+  bottom: clamp(12px, 2.5vw, 18px);
+  z-index: 9999;
+  width: clamp(42px, 6vw, 52px);
+  height: clamp(42px, 6vw, 52px);
+  border: none;
+  border-radius: 999px;
+  background: var(--color-blue);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .3s ease, background .3s ease;
+}
+.music-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+.music-btn:active{ transform: translateY(0) scale(.98); }
+
+/* Icono con mask SVG (igual estilo que tus social icons) */
+.music-btn::before{
+  content:"";
+  display: block;
+  width: 56%;
+  height: 56%;
+  margin: 22%;
+  background-color: #000;              /* color del icono */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  /* icono: nota musical (estado: reproduciendo) */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 3v10.55a4 4 0 1 1-2-3.45V6h6V3z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 3v10.55a4 4 0 1 1-2-3.45V6h6V3z'/%3E%3C/svg%3E");
+}
+
+/* Estado pausado: icono de mute */
+.music-btn.paused::before{
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 4l-4 4H5v8h3l4 4zm5.59 3L16 8.59L18.41 11L16 13.41L17.41 14.83L20.83 11.41L22.24 10l-1.41-1.41z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 4l-4 4H5v8h3l4 4zm5.59 3L16 8.59L18.41 11L16 13.41L17.41 14.83L20.83 11.41L22.24 10l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+/* === Botón de música: arriba-derecha, compacto y circular === */
+.music-btn{
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(3.438rem, 2.98rem + 2.155vw, 5rem));
+  right: calc(env(safe-area-inset-right, 0px) + clamp(0.75rem, 0.237rem + 2.414vw, 2.5rem));
+  bottom: auto;                           /* anula el de abajo */
+  z-index: 10000;
+  width: clamp(40px, 5vw, 48px);
+  height: clamp(40px, 5vw, 48px);
+  border: none;
+  border-radius: 9999px;
+  background: #ffffff;           /* tu amarillo */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.384);
+  padding: 0;
+}
+
+/* icono dentro del botón */
+.music-btn::before{
+  width: 58%;
+  height: 58%;
+  margin: 21%;
+}
+
+/* hover/active opcional (suave) */
+.music-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.22); background: #fff; }
+.music-btn:active{ transform: translateY(0) scale(.98); }
 

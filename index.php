@@ -179,6 +179,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
   </footer>
   </div>
 
+    <!-- Botón para mutear/activar música -->
+<button id="musicToggle" class="music-btn" aria-label="Pausar música" aria-pressed="true" hidden></button>
+
+<!-- Audio de fondo (cambia la ruta del mp3) -->
+<audio id="bgMusic" src="assets/audio/esto-es-una-fiesta.mp3" preload="auto" loop></audio>
+
   <script src="assets/js/main.js?v=2"></script>
 
   <script>
@@ -189,5 +195,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
       }
     })();
   </script>
+
 </body>
 </html>

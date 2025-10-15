@@ -14,7 +14,7 @@ header("Expires: 0"); // Proxies
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../assets/css/admin.css?v=2">
-  <link rel="shortcut icon" href="../assets/icons/ico_jp.ico" type="image/x-icon">
+  <!-- <link rel="shortcut icon" href="../assets/icons/ico_jp.ico" type="image/x-icon"> -->
   <title>¡Nos casamos! N&D</title>
 </head>
 <body>
@@ -65,7 +65,6 @@ header("Expires: 0"); // Proxies
         while($row = $result->fetch_assoc()) {
           $estadoTexto = "";
           $claseEstado = "";
-
           if ($row["estado"] == "asistira") {
             $estadoTexto = "Asistirá";
             $claseEstado = "asistira";
@@ -77,17 +76,14 @@ header("Expires: 0"); // Proxies
             $claseEstado = "no-asistira";
           }
 
-          $linkPersonal = "https://nestorydiana.site/?id=" . $row['id'];
+          $linkPersonal = "https://wilmerdavid2.site/?id=" . $row['id'];
 
           // Armar mensaje con saltos de línea "\n"
-          $mensaje = "¡Nos casamos! 💍✨\n".
-            "Quedan pocos días y estamos a la espera de tu confirmación\n".
-            "Recuerda que hemos separado {$row['pases']} pase(s) para ti".
-            ($row['ninos'] > 0 ? " y {$row['ninos']} para tu(s) niño(s)" : "") . ", ".
-            "nos emociona pensar que estarán a nuestro lado en este capítulo tan hermoso que apenas comienza.\n".
-            "Por favor, confírmanos tu asistencia en el siguiente enlace, en el que también encontrarás los detalles de nuestra boda.\n".
-            $linkPersonal."\n".
-            "¡Los queremos!💗";
+          $mensaje = "Nuestro amado Wilmer David cumple 2 años! ✨\n".
+            "Nuestro deseo es que estés presente en este día tan especial para nosotros y juntos celebrar y agradecer a Dios por su vida.\n".
+            "Te esperamos para pasar un hermoso tiempo\n".
+            "IMPORTANTE  Confirmar asistencia en el siguiente link 🙌🏽\n".
+            $linkPersonal."\n";
 
           // Codificar para WhatsApp con rawurlencode (mejor que urlencode)
           $mensaje = rawurlencode($mensaje);
@@ -99,10 +95,6 @@ header("Expires: 0"); // Proxies
           echo "<div class='card' data-nombre='".strtolower($row['nombres'])."' data-estado='$claseEstado'>
                   <p><strong>Nombre:</strong> {$row['nombres']}</p>
                   <p><strong>Teléfono:</strong> {$row['telefono']}</p>
-                  <p><strong>Pases:</strong> {$row['pases']}</p>
-                  <p><strong>Niños:</strong> {$row['ninos']}</p>
-                  <p><strong>Confirmados:</strong> {$row['pases_confirmados']}</p>
-                  <p><strong>¿Con niños?:</strong> {$row['lleva_ninos']}</p>
                   <p><strong>Estado:</strong> <span class='badge $claseEstado'>$estadoTexto</span></p>
                   <button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar invitación</button>
                 </div>";
@@ -119,10 +111,6 @@ header("Expires: 0"); // Proxies
         <tr>
           <th>Nombre</th>
           <th>Teléfono</th>
-          <th>Pases</th>
-          <th>Niños</th>
-          <th>Confirmados</th>
-          <th>¿Con niños?</th>
           <th>Estado</th>
           <th>Acción</th>
         </tr>
@@ -146,17 +134,14 @@ header("Expires: 0"); // Proxies
               $claseEstado = "no-asistira";
             }
 
-            $linkPersonal = "https://nestorydiana.site/?id=" . $row['id'];
+            $linkPersonal = "https://wilmerdavid2.site/?id=" . $row['id'];
 
             // Armar mensaje con saltos de línea "\n"
-            $mensaje = "¡Nos casamos! 💍✨\n".
-            "Quedan pocos días y estamos a la espera de tu confirmación\n".
-            "Recuerda que hemos separado {$row['pases']} pase(s) para ti".
-            ($row['ninos'] > 0 ? " y {$row['ninos']} para tu(s) niño(s)" : "") . ", ".
-            "nos emociona pensar que estarán a nuestro lado en este capítulo tan hermoso que apenas comienza.\n".
-            "Por favor, confírmanos tu asistencia en el siguiente enlace, en el que también encontrarás los detalles de nuestra boda.\n".
-            $linkPersonal."\n".
-            "¡Los queremos!💗";
+            $mensaje = "Nuestro amado Wilmer David cumple 2 años! ✨\n".
+            "Nuestro deseo es que estés presente en este día tan especial para nosotros y juntos celebrar y agradecer a Dios por su vida.\n".
+            "Te esperamos para pasar un hermoso tiempo\n".
+            "IMPORTANTE  Confirmar asistencia en el siguiente link 🙌🏽\n".
+            $linkPersonal."\n";
 
             // Codificar para WhatsApp con rawurlencode (mejor que urlencode)
             $mensaje = rawurlencode($mensaje);
@@ -168,10 +153,6 @@ header("Expires: 0"); // Proxies
             echo "<tr data-nombre='".strtolower($row['nombres'])."' data-estado='$claseEstado'>
                     <td>{$row['nombres']}</td>
                     <td>{$row['telefono']}</td>
-                    <td>{$row['pases']}</td>
-                    <td>{$row['ninos']}</td>
-                    <td>{$row['pases_confirmados']}</td>
-                    <td>{$row['lleva_ninos']}</td>
                     <td><span class='badge $claseEstado'>$estadoTexto</span></td>
                     <td><button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar</button></td>
                   </tr>";

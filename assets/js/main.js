@@ -60,6 +60,7 @@ window.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && asis.classLi
       cover.style.display = 'none';
       app.classList.add('show');
       document.body.classList.remove('block-scroll');
+      startMusic();
       cover.removeEventListener('animationend', finish);
     };
 
@@ -156,4 +157,48 @@ if (asisForm){
       asisForm.submit();   // nativo; no re-dispara el listener
     }, 1200);
   }, { capture: true });    // opcional: en captura, por si hay otros listeners
+}
+
+
+
+/* === Música: play al entrar y botón para pausar/reanudar === */
+const musicBtn = document.getElementById('musicToggle');
+const bgMusic  = document.getElementById('bgMusic');
+
+function updateMusicUI(paused){
+  if (!musicBtn) return;
+  if (paused) {
+    musicBtn.classList.add('paused');
+    musicBtn.setAttribute('aria-pressed','false');
+    musicBtn.setAttribute('aria-label','Reproducir música');
+  } else {
+    musicBtn.classList.remove('paused');
+    musicBtn.setAttribute('aria-pressed','true');
+    musicBtn.setAttribute('aria-label','Pausar música');
+  }
+  musicBtn.hidden = false; // aseguramos que se vea el botón
+}
+
+function startMusic(){
+  if (!bgMusic) return;
+  bgMusic.volume = 0.6; // ajusta a gusto
+  // Intentar reproducir tras la interacción del usuario
+  bgMusic.play()
+    .then(()=> updateMusicUI(false))
+    .catch(()=> {
+      // Algunos navegadores piden otra interacción: mostramos el botón en "pausa"
+      updateMusicUI(true);
+    });
+}
+
+if (musicBtn && bgMusic) {
+  // toggle manual
+  musicBtn.addEventListener('click', ()=>{
+    if (bgMusic.paused) {
+      bgMusic.play().then(()=> updateMusicUI(false));
+    } else {
+      bgMusic.pause();
+      updateMusicUI(true);
+    }
+  });
 }
