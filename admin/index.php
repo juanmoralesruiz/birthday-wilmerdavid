@@ -58,7 +58,11 @@ header("Expires: 0"); // Proxies
     <!-- MOBILE FIRST: CARDS -->
     <div class="cards-container" id="cardsContainer">
       <?php
-      $sql = "SELECT * FROM cum_wilmer_david ORDER BY nombres ASC";
+      $sql = "SELECT * FROM cum_wilmer_david 
+        ORDER BY 
+          (telefono IS NULL OR telefono = '') ASC,
+          nombres ASC";
+
       $result = $conn->query($sql);
 
       if ($result->num_rows > 0) {
@@ -96,7 +100,7 @@ header("Expires: 0"); // Proxies
                   <p><strong>Nombre:</strong> {$row['nombres']}</p>
                   <p><strong>Teléfono:</strong> {$row['telefono']}</p>
                   <p><strong>Estado:</strong> <span class='badge $claseEstado'>$estadoTexto</span></p>
-                  <button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar invitación</button>
+                  ".(!empty($row['telefono']) ? "<button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar invitación</button>" : "<button class='btn-enviar disabled' disabled>Sin número</button>")."
                 </div>";
         }
       } else {
@@ -117,7 +121,10 @@ header("Expires: 0"); // Proxies
       </thead>
       <tbody>
         <?php
-        $result = $conn->query("SELECT * FROM cum_wilmer_david ORDER BY nombres ASC");
+        $result = $conn->query("SELECT * FROM cum_wilmer_david 
+                        ORDER BY 
+                          (telefono IS NULL OR telefono = '') ASC,
+                          nombres ASC");
         if ($result->num_rows > 0) {
           while($row = $result->fetch_assoc()) {
             $estadoTexto = "";
@@ -154,7 +161,13 @@ header("Expires: 0"); // Proxies
                     <td>{$row['nombres']}</td>
                     <td>{$row['telefono']}</td>
                     <td><span class='badge $claseEstado'>$estadoTexto</span></td>
-                    <td><button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar</button></td>
+                    <td>
+                      ".(!empty($row['telefono']) 
+                      ? "<button class='btn-enviar' onclick=\"window.open('$linkWhatsapp','_blank')\">Enviar</button>" 
+                      : "<button class='btn-enviar disabled' disabled>Sin número</button>"
+                      )."
+                    </td>
+
                   </tr>";
           }
         }

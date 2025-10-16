@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <title>Mi cumpleaños</title>
+  <title>Mi cumpleaños - Wilmer David</title>
 </head>
 <body>
 
